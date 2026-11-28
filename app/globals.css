@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* `dark:` follows the resolved theme on <html>, not the OS directly, so a
+   forced choice wins over the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Four decisions: blue accent, green incoming, amber outgoing, greyscale
+   surfaces. Everything else is grey. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --panel: #ffffff;
+  --raised: #f0f0f1;
+  --line: #e4e4e7;
+  --ink: #18181b;
+  --ink-muted: #71717a;
+  --accent: #2563eb;
+  --incoming: #16a34a;
+  --outgoing: #d97706;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b0b0c;
+  --panel: #131315;
+  --raised: #1f1f22;
+  --line: #2a2a2e;
+  --ink: #e4e4e7;
+  --ink-muted: #8b8b93;
+  --accent: #4f8ff7;
+  --incoming: #34c76a;
+  --outgoing: #f2a531;
+}
+
+/* Before the head script runs (or with JS off), follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --canvas: #0b0b0c;
+    --panel: #131315;
+    --raised: #1f1f22;
+    --line: #2a2a2e;
+    --ink: #e4e4e7;
+    --ink-muted: #8b8b93;
+    --accent: #4f8ff7;
+    --incoming: #34c76a;
+    --outgoing: #f2a531;
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-incoming: var(--incoming);
+  --color-outgoing: var(--outgoing);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
